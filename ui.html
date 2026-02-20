@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      padding: 16px 20px 20px;
+      margin: 0;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0 0 16px 0;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hex-input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: ui-monospace, 'SF Mono', monospace;
+    }
+    .hex-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+    }
+    .hex-input.warning {
+      border-color: #f59e0b;
+    }
+    .hex-input.warning:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+    }
+    .hex-input::placeholder { color: #9ca3af; }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      color: #6b7280;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .btn-icon:hover { background: #e5e7eb; color: #374151; }
+    .btn-icon:active { background: #d1d5db; }
+    .selection-info {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      background: #f9fafb;
+      border-radius: 6px;
+      display: none;
+    }
+    .selection-info.visible { display: flex; align-items: center; gap: 6px; }
+    .selection-info .layer-name { font-weight: 500; color: #374151; }
+    .selection-info.error { background: #fef2f2; color: #991b1b; }
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+    .buttons { display: flex; gap: 8px; margin-bottom: 4px; }
+    button {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+    }
+    #match {
+      background: #3b82f6;
+      color: white;
+    }
+    #match:hover { background: #2563eb; }
+    #cancel {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+    #cancel:hover { background: #e5e7eb; }
+    .error-msg {
+      font-size: 12px;
+      color: #dc2626;
+      margin-top: 6px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+    .result {
+      margin-top: 20px;
+      padding: 0;
+      display: none;
+    }
+    .result.visible { display: block; }
+    .result-header {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+    .result-header .hex-ref { font-family: ui-monospace, monospace; color: #6b7280; font-weight: 500; }
+    .section {
+      margin-bottom: 16px;
+    }
+    .section:last-child { margin-bottom: 0; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-label.exact { color: #059669; }
+    .section-label.exact::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    .match-list { display: flex; flex-direction: column; gap: 2px; }
+    .match-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      min-height: 40px;
+    }
+    .match-row.exact {
+      border-left: 3px solid #10b981;
+      padding-left: 8px;
+      background: #f0fdf4;
+    }
+    .match-row .swatch-small {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .match-row .token-info { min-width: 0; }
+    .match-row .token-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .match-row .token-hex {
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      color: #6b7280;
+      margin-top: 1px;
+    }
+    .match-row .token-delta {
+      font-size: 11px;
+      color: #9ca3af;
+      font-variant-numeric: tabular-nums;
+    }
+    .match-row.exact .token-delta { color: #059669; }
+    .ds-banner {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #0c4a6e;
+    }
+    .ds-banner strong { font-weight: 600; }
+    .ds-banner .icon { display: inline-block; margin-right: 6px; }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 8px;
+    }
+    .status-badge.exact {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .status-badge.warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-badge.alert {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .consistency-message {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .consistency-message.success {
+      background: #f0fdf4;
+      border-left: 3px solid #10b981;
+      color: #166534;
+    }
+    .consistency-message.warning {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      color: #92400e;
+    }
+    .consistency-message.alert {
+      background: #fef2f2;
+      border-left: 3px solid #ef4444;
+      color: #991b1b;
+    }
+    .consistency-message strong { font-weight: 600; }
+    .impact-stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 10px;
+      color: #6b7280;
+    }
+    .impact-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .impact-stat .value {
+      font-weight: 600;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-banner">
+    <span class="icon">🎨</span>
+    <strong>Design System First:</strong> Using random hex codes creates token bloat and inconsistency. Always use existing primitives to keep your app cohesive.
+  </div>
+  <h2>DS Color Match</h2>
+  <p class="subtitle">Check if your color already exists in the design system.</p>
+  <div class="input-row">
+    <div class="swatch" id="input-swatch" title="Your color"></div>
+    <input type="text" id="hex" class="hex-input" placeholder="#1D39C4 or 1D39C4" value="" maxlength="9" />
+    <button type="button" id="pick-selection" class="btn-icon" title="Get color from selected layer">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5v-7Z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="selection-info" id="selection-info"></div>
+  <div class="buttons">
+    <button id="match">Find closest token</button>
+    <button id="cancel">Cancel</button>
+  </div>
+  <div class="error-msg" id="error">Please enter a valid hex code.</div>
+  <div class="result" id="result">
+    <div class="result-header">
+      Results for <span class="hex-ref" id="result-hex"></span>
+      <span class="status-badge" id="status-badge"></span>
+    </div>
+    <div id="consistency-msg"></div>
+    <div id="matches"></div>
+  </div>
+
+  <script>
+    (function() {
+      let tokens = [];
+
+      function parseHex(hex) {
+        hex = String(hex).trim().replace(/^#/, '');
+        if (/^[0-9A-Fa-f]{6}$/.test(hex)) {
+          return {
+            r: parseInt(hex.slice(0, 2), 16) / 255,
+            g: parseInt(hex.slice(2, 4), 16) / 255,
+            b: parseInt(hex.slice(4, 6), 16) / 255
+          };
+        }
+        if (/^[0-9A-Fa-f]{3}$/.test(hex)) {
+          return {
+            r: parseInt(hex[0] + hex[0], 16) / 255,
+            g: parseInt(hex[1] + hex[1], 16) / 255,
+            b: parseInt(hex[2] + hex[2], 16) / 255
+          };
+        }
+        return null;
+      }
+
+      function srgbToLinear(c) {
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      }
+
+      function rgbToLab(r, g, b) {
+        r = srgbToLinear(r);
+        g = srgbToLinear(g);
+        b = srgbToLinear(b);
+        let x = r * 0.4124564 + g * 0.3575761 + b * 0.1804375;
+        let y = r * 0.2126729 + g * 0.7151522 + b * 0.0721750;
+        let z = r * 0.0193339 + g * 0.1191920 + b * 0.9503041;
+        x = x / 0.95047;
+        z = z / 1.08883;
+        const f = function(t) {
+          return t > 0.008856 ? Math.pow(t, 1/3) : (7.787 * t) + 16/116;
+        };
+        const L = (116 * f(y)) - 16;
+        const a = 500 * (f(x) - f(y));
+        const b_ = 200 * (f(y) - f(z));
+        return { L, a, b: b_ };
+      }
+
+      function deltaE76(lab1, lab2) {
+        return Math.sqrt(
+          Math.pow(lab1.L - lab2.L, 2) +
+          Math.pow(lab1.a - lab2.a, 2) +
+          Math.pow(lab1.b - lab2.b, 2)
+        );
+      }
+
+      function findClosest(hex, topN) {
+        topN = topN || 3;
+        const rgb = parseHex(hex);
+        if (!rgb) return null;
+        const lab = rgbToLab(rgb.r, rgb.g, rgb.b);
+        const withDelta = tokens.map(function(t) {
+          const trgb = parseHex(t.hex);
+          if (!trgb) return { token: t, delta: Infinity };
+          const tlab = rgbToLab(trgb.r, trgb.g, trgb.b);
+          return { token: t, delta: deltaE76(lab, tlab) };
+        });
+        withDelta.sort(function(a, b) { return a.delta - b.delta; });
+        
+        // Separate exact matches (ΔE < 0.1) from nearest matches
+        var exactMatches = [];
+        var nearestMatches = [];
+        var exactThreshold = 0.1;
+        
+        for (var i = 0; i < withDelta.length; i++) {
+          if (withDelta[i].delta < exactThreshold) {
+            exactMatches.push(withDelta[i]);
+          } else {
+            nearestMatches.push(withDelta[i]);
+          }
+        }
+        
+        // Return exact matches first, then nearest matches (up to topN total)
+        var result = exactMatches.slice(0, topN);
+        var remaining = topN - result.length;
+        if (remaining > 0) {
+          result = result.concat(nearestMatches.slice(0, remaining));
+        }
+        return result;
+      }
+
+      function updateInputSwatch(hex) {
+        const el = document.getElementById('input-swatch');
+        const rgb = parseHex(hex);
+        if (rgb) {
+          const r = Math.round(rgb.r * 255), g = Math.round(rgb.g * 255), b = Math.round(rgb.b * 255);
+          el.style.background = 'rgb(' + r + ',' + g + ',' + b + ')';
+          el.title = '#' + [r,g,b].map(function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+        } else {
+          el.style.background = '#E5E5E5';
+          el.title = 'Your color';
+        }
+      }
+
+      function runMatch() {
+        const hex = document.getElementById('hex').value.trim();
+        const errEl = document.getElementById('error');
+        const resultEl = document.getElementById('result');
+        const matchesEl = document.getElementById('matches');
+
+        errEl.classList.remove('visible');
+        if (!hex) {
+          errEl.textContent = 'Enter a hex code first.';
+          errEl.classList.add('visible');
+          return;
+        }
+
+        const closest = findClosest(hex, 5);
+        if (!closest || closest.length === 0) {
+          errEl.textContent = 'Invalid hex. Use e.g. #3B82F6 or 3B82F6';
+          errEl.classList.add('visible');
+          resultEl.classList.remove('visible');
+          return;
+        }
+
+        var hexDisplay = hex.indexOf('#') === 0 ? hex : '#' + hex;
+        document.getElementById('result-hex').textContent = hexDisplay.toUpperCase();
+        
+        var exactMatches = closest.filter(function(m) { return m.delta < 0.1; });
+        var nearestMatches = closest.filter(function(m) { return m.delta >= 0.1; });
+        var bestMatch = closest[0];
+        var bestDelta = bestMatch ? bestMatch.delta : Infinity;
+        
+        // Visual feedback on input
+        var inputEl = document.getElementById('hex');
+        if (exactMatches.length === 0) {
+          inputEl.classList.add('warning');
+        } else {
+          inputEl.classList.remove('warning');
+        }
+        
+        // Status badge
+        var badgeEl = document.getElementById('status-badge');
+        var msgEl = document.getElementById('consistency-msg');
+        badgeEl.className = 'status-badge';
+        msgEl.className = 'consistency-message';
+        msgEl.innerHTML = '';
+        
+        if (exactMatches.length > 0) {
+          badgeEl.textContent = '✓ Exact Match';
+          badgeEl.className += ' exact';
+          msgEl.className += ' success';
+          msgEl.innerHTML = '<strong>Perfect!</strong> This color already exists in your design system. ' +
+            'Use the token above to maintain consistency. ' +
+            '<div class="impact-stats"><div class="impact-stat"><span class="value">0</span> new tokens</div>' +
+            '<div class="impact-stat">✓ Consistent</div></div>';
+        } else if (bestDelta < 5) {
+          badgeEl.textContent = '⚠ Close Match';
+          badgeEl.className += ' warning';
+          msgEl.className += ' warning';
+          msgEl.innerHTML = '<strong>Almost there!</strong> A very similar color exists in your design system. ' +
+            'Consider using the closest match above instead of adding a new token. ' +
+            '<div class="impact-stats"><div class="impact-stat"><span class="value">1</span> new token if you proceed</div>' +
+            '<div class="impact-stat">⚠ Risk of inconsistency</div></div>';
+        } else if (bestDelta < 15) {
+          badgeEl.textContent = '⚠ Consider DS';
+          badgeEl.className += ' warning';
+          msgEl.className += ' warning';
+          msgEl.innerHTML = '<strong>Design system has similar colors.</strong> Using this hex would add a new token ' +
+            'and increase inconsistency. Review the closest matches—they might work for your use case. ' +
+            '<div class="impact-stats"><div class="impact-stat"><span class="value">1</span> new token</div>' +
+            '<div class="impact-stat">⚠ Token bloat risk</div></div>';
+        } else {
+          badgeEl.textContent = '⚠ Not in DS';
+          badgeEl.className += ' alert';
+          msgEl.className += ' alert';
+          msgEl.innerHTML = '<strong>This color is not in your design system.</strong> Adding random hex codes ' +
+            'creates token bloat and makes your app inconsistent. <strong>Please use one of the closest matches above</strong> ' +
+            'or discuss with your design team before adding new tokens. ' +
+            '<div class="impact-stats"><div class="impact-stat"><span class="value">1</span> new token</div>' +
+            '<div class="impact-stat">⚠ Breaks consistency</div></div>';
+        }
+        
+        function getDeltaLabel(delta) {
+          // Convert ΔE to human-readable similarity
+          if (delta < 0.1) return { text: 'Exact', cls: 'exact' };
+          if (delta < 3) return { text: 'Nearly identical', cls: 'great' };
+          if (delta < 6) return { text: 'Very similar', cls: 'good' };
+          if (delta < 10) return { text: 'Similar', cls: 'ok' };
+          if (delta < 20) return { text: 'Somewhat close', cls: 'fair' };
+          if (delta < 35) return { text: 'Different', cls: 'poor' };
+          return { text: 'Very different', cls: 'bad' };
+        }
+        
+        function rowHtml(m, isExact) {
+          var h = m.token.hex.replace(/^#/, '').toUpperCase();
+          var label = getDeltaLabel(m.delta);
+          return '<div class="match-row' + (isExact ? ' exact' : '') + '">' +
+            '<div class="swatch-small" style="background:' + m.token.hex + '"></div>' +
+            '<div class="token-info">' +
+              '<div class="token-name">' + escapeHtml(m.token.name) + '</div>' +
+              '<div class="token-hex">#' + h + '</div>' +
+            '</div>' +
+            '<span class="token-delta ' + label.cls + '">' + label.text + '</span>' +
+            '</div>';
+        }
+        
+        var html = '';
+        if (exactMatches.length > 0) {
+          html += '<div class="section"><div class="section-label exact">Exact matches — Use these!</div><div class="match-list">';
+          html += exactMatches.map(function(m) { return rowHtml(m, true); }).join('');
+          html += '</div></div>';
+        }
+        if (nearestMatches.length > 0) {
+          html += '<div class="section"><div class="section-label">Closest alternatives — Consider these instead</div><div class="match-list">';
+          html += nearestMatches.map(function(m) { return rowHtml(m, false); }).join('');
+          html += '</div></div>';
+        }
+        matchesEl.innerHTML = html;
+        resultEl.classList.add('visible');
+      }
+
+      function escapeHtml(s) {
+        const div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+      }
+
+      document.getElementById('hex').addEventListener('input', function() {
+        updateInputSwatch(this.value);
+      });
+      document.getElementById('hex').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') runMatch();
+      });
+      document.getElementById('match').onclick = runMatch;
+      document.getElementById('cancel').onclick = function() {
+        parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*');
+      };
+      
+      document.getElementById('pick-selection').onclick = function() {
+        var infoEl = document.getElementById('selection-info');
+        infoEl.classList.remove('visible', 'error');
+        parent.postMessage({ pluginMessage: { type: 'get-selection' } }, '*');
+      };
+
+      window.onmessage = function(event) {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        
+        if (msg.type === 'init' && Array.isArray(msg.tokens)) {
+          tokens = msg.tokens;
+        }
+        
+        if (msg.type === 'selection-color') {
+          var infoEl = document.getElementById('selection-info');
+          var hexInput = document.getElementById('hex');
+          hexInput.value = msg.hex;
+          updateInputSwatch(msg.hex);
+          infoEl.innerHTML = '<span>From layer:</span> <span class="layer-name">' + escapeHtml(msg.layerName) + '</span>';
+          infoEl.classList.remove('error');
+          infoEl.classList.add('visible');
+          runMatch();
+        }
+        
+        if (msg.type === 'selection-error') {
+          var infoEl = document.getElementById('selection-info');
+          infoEl.textContent = msg.error;
+          infoEl.classList.add('visible', 'error');
+        }
+      };
+
+      updateInputSwatch('');
+      parent.postMessage({ pluginMessage: { type: 'ready' } }, '*');
+    })();
+  </script>
+</body>
+</html>
