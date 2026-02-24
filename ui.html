@@ -12,14 +12,25 @@
       color: #1a1a1a;
       line-height: 1.4;
     }
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-text {
+      flex: 1;
+      min-width: 0;
+    }
     h2 {
-      margin: 0 0 6px 0;
+      margin: 0 0 4px 0;
       font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.01em;
     }
     .subtitle {
-      margin: 0 0 16px 0;
+      margin: 0;
       font-size: 12px;
       color: #6b7280;
     }
@@ -50,35 +61,6 @@
       box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
     }
     .hex-input::placeholder { color: #9ca3af; }
-    .btn-icon {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      color: #6b7280;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-    .btn-icon:hover { background: #e5e7eb; color: #374151; }
-    .btn-icon:active { background: #d1d5db; }
-    .selection-info {
-      font-size: 11px;
-      color: #6b7280;
-      margin-bottom: 10px;
-      padding: 6px 10px;
-      background: #f9fafb;
-      border-radius: 6px;
-      display: none;
-    }
-    .selection-info.visible { display: flex; align-items: center; gap: 6px; }
-    .selection-info .layer-name { font-weight: 500; color: #374151; }
-    .selection-info.error { background: #fef2f2; color: #991b1b; }
     .swatch {
       width: 32px;
       height: 32px;
@@ -86,25 +68,6 @@
       border: 1px solid rgba(0,0,0,0.08);
       flex-shrink: 0;
     }
-    .buttons { display: flex; gap: 8px; margin-bottom: 4px; }
-    button {
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      border: none;
-    }
-    #match {
-      background: #3b82f6;
-      color: white;
-    }
-    #match:hover { background: #2563eb; }
-    #cancel {
-      background: #f3f4f6;
-      color: #4b5563;
-    }
-    #cancel:hover { background: #e5e7eb; }
     .error-msg {
       font-size: 12px;
       color: #dc2626;
@@ -119,6 +82,9 @@
     }
     .result.visible { display: block; }
     .result-header {
+      margin-bottom: 16px;
+    }
+    .result-header {
       font-size: 12px;
       font-weight: 600;
       color: #374151;
@@ -129,6 +95,90 @@
       margin-bottom: 16px;
     }
     .section:last-child { margin-bottom: 0; }
+    .main-content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .left-column, .right-column {
+      min-width: 0;
+      display: flex !important;
+      flex-direction: column;
+      visibility: visible !important;
+    }
+    .right-column {
+      display: flex !important;
+      visibility: visible !important;
+    }
+    #dark-matches {
+      display: block !important;
+      visibility: visible !important;
+    }
+    .result-header-compact {
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .result-header-compact .hex-ref {
+      font-family: ui-monospace, monospace;
+      color: #6b7280;
+      font-weight: 500;
+    }
+    .consistency-message-compact {
+      font-size: 10px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .consistency-message-compact.success {
+      background: #f0fdf4;
+      border-left: 2px solid #10b981;
+      color: #166534;
+    }
+    .consistency-message-compact.warning {
+      background: #fffbeb;
+      border-left: 2px solid #f59e0b;
+      color: #92400e;
+    }
+    .consistency-message-compact.alert {
+      background: #fef2f2;
+      border-left: 2px solid #ef4444;
+      color: #991b1b;
+    }
+    .preview-section-compact {
+      margin-bottom: 12px;
+      padding: 8px;
+      background: #f9fafb;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+    .preview-section-compact .preview-label {
+      font-size: 9px;
+      margin-bottom: 6px;
+    }
+    .preview-section-compact .preview-container {
+      gap: 8px;
+    }
+    .preview-section-compact .preview-bg {
+      height: 45px;
+      padding: 8px;
+    }
+    .suggestion-column {
+      min-width: 0;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 300px;
+    }
+    .match-list {
+      max-height: 280px;
+      overflow-y: auto;
+    }
     .section-label {
       font-size: 11px;
       font-weight: 600;
@@ -140,13 +190,64 @@
       align-items: center;
       gap: 6px;
     }
-    .section-label.exact { color: #059669; }
-    .section-label.exact::before {
+    .section-label.exact { 
+      color: #059669; 
+    }
+    .suggestion-column .section-label.exact::before {
       content: '';
+      display: inline-block;
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: #10b981;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .section-label.dark-mode-label {
+      color: #6366f1;
+    }
+    .section-label.exact {
+      color: #059669;
+    }
+    .suggestion-column .section-label {
+      margin-bottom: 10px;
+    }
+    .match-row.dark-mode {
+      background: #f8f9ff;
+      border-left: 3px solid #6366f1;
+      padding-left: 8px;
+    }
+    .wcag-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .wcag-badge.aaa {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .wcag-badge.aa {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .wcag-badge.aaa-large {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+    .wcag-badge.aa-large {
+      background: #e0f2fe;
+      color: #0c4a6e;
+    }
+    .contrast-ratio {
+      font-size: 10px;
+      color: #6b7280;
+      font-weight: 500;
     }
     .match-list { display: flex; flex-direction: column; gap: 2px; }
     .match-row {
@@ -157,11 +258,64 @@
       padding: 8px 10px;
       border-radius: 6px;
       min-height: 40px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+      border: 1px solid transparent;
+    }
+    .match-row:hover {
+      background: #f9fafb;
+      border-color: #e5e7eb;
+    }
+    .match-row:active,
+    .match-row.active {
+      background: #d1d5db !important;
+      border-color: #6b7280 !important;
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+    .match-row.selected {
+      background: #eff6ff;
+      border: 1px solid #3b82f6;
+    }
+    .match-row.selected:hover {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+    .match-row.selected:active,
+    .match-row.selected.active {
+      background: #93c5fd !important;
+      border-color: #1e40af !important;
+      transform: scale(0.98);
+      opacity: 0.9;
     }
     .match-row.exact {
-      border-left: 3px solid #10b981;
-      padding-left: 8px;
       background: #f0fdf4;
+    }
+    .match-row.exact:hover {
+      background: #dcfce7;
+    }
+    .match-row.exact:active,
+    .match-row.exact.active {
+      background: #86efac !important;
+      border-color: #4ade80 !important;
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+    .match-row.exact.selected {
+      background: #dbeafe;
+      border: 1px solid #3b82f6;
+    }
+    .match-row.exact.selected:hover {
+      background: #bfdbfe;
+      border-color: #2563eb;
+    }
+    .match-row.exact.selected:active,
+    .match-row.exact.selected.active {
+      background: #60a5fa !important;
+      border-color: #1e40af !important;
+      transform: scale(0.98);
+      opacity: 0.9;
     }
     .match-row .swatch-small {
       width: 28px;
@@ -190,18 +344,135 @@
       font-variant-numeric: tabular-nums;
     }
     .match-row.exact .token-delta { color: #059669; }
-    .ds-banner {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 1px solid #bae6fd;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      font-size: 11px;
-      line-height: 1.5;
-      color: #0c4a6e;
+    .bg-inputs-single-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 0;
+      width: auto;
+      flex-shrink: 0;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 6px 8px;
     }
-    .ds-banner strong { font-weight: 600; }
-    .ds-banner .icon { display: inline-block; margin-right: 6px; }
+    .bg-input-wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      width: auto;
+    }
+    .bg-input-wrapper:first-child {
+      border-right: 1px solid #e5e7eb;
+      padding-right: 8px;
+      margin-right: 8px;
+    }
+    .bg-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.15);
+      flex-shrink: 0;
+      background: #e5e7eb;
+    }
+    .bg-input {
+      width: 80px;
+      padding: 4px 6px;
+      border: none;
+      background: white;
+      font-size: 13px;
+      font-family: ui-monospace, 'SF Mono', monospace;
+      color: #1a1a1a;
+      outline: none;
+      border-radius: 4px;
+    }
+    .bg-input::placeholder {
+      color: #9ca3af;
+    }
+    .bg-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+    }
+    .preview-section {
+      margin: 16px 0;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    .preview-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .preview-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .preview-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .preview-bg {
+      width: 100%;
+      min-height: 60px;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .preview-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      min-width: 60px;
+      justify-content: center;
+    }
+    .preview-card {
+      width: 100%;
+      height: 50px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+    }
+    .preview-button {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 80px;
+      justify-content: center;
+    }
+    .preview-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: #000000;
+    }
+    .preview-container-item {
+      width: 100%;
+      height: 40px;
+      border-radius: 4px;
+    }
+    .preview-label-small {
+      font-size: 10px;
+      color: #6b7280;
+      text-align: center;
+    }
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -268,32 +539,64 @@
   </style>
 </head>
 <body>
-  <div class="ds-banner">
-    <span class="icon">🎨</span>
-    <strong>Design System First:</strong> Using random hex codes creates token bloat and inconsistency. Always use existing primitives to keep your app cohesive.
-  </div>
+  <div class="header-row">
+    <div class="header-text">
   <h2>DS Color Match</h2>
-  <p class="subtitle">Check if your color already exists in the design system.</p>
+      <p class="subtitle">Find design system tokens for your color.</p>
+    </div>
+    <div class="bg-inputs-single-row">
+      <div class="bg-input-wrapper">
+        <div class="bg-swatch" id="light-bg-swatch"></div>
+        <input type="text" id="light-bg-input" class="bg-input" placeholder="Light BG" maxlength="9" />
+      </div>
+      <div class="bg-input-wrapper">
+        <div class="bg-swatch" id="dark-bg-swatch"></div>
+        <input type="text" id="dark-bg-input" class="bg-input" placeholder="Dark BG" maxlength="9" />
+      </div>
+    </div>
+  </div>
   <div class="input-row">
     <div class="swatch" id="input-swatch" title="Your color"></div>
     <input type="text" id="hex" class="hex-input" placeholder="#1D39C4 or 1D39C4" value="" maxlength="9" />
-    <button type="button" id="pick-selection" class="btn-icon" title="Get color from selected layer">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5v-7Z" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
-    </button>
-  </div>
-  <div class="selection-info" id="selection-info"></div>
-  <div class="buttons">
-    <button id="match">Find closest token</button>
-    <button id="cancel">Cancel</button>
   </div>
   <div class="error-msg" id="error">Please enter a valid hex code.</div>
-  <div class="result" id="result">
-    <div class="result-header">
-      Results for <span class="hex-ref" id="result-hex"></span>
+  <div id="main-content" style="display: none;">
+    <div class="result-header-compact">
+      <span class="hex-ref" id="result-hex"></span>
       <span class="status-badge" id="status-badge"></span>
     </div>
-    <div id="consistency-msg"></div>
-    <div id="matches"></div>
+    <div id="consistency-msg-compact"></div>
+    <div class="preview-section-compact" id="preview-section">
+      <div class="preview-label">Preview</div>
+      <div class="preview-container">
+        <div class="preview-item">
+          <div class="preview-bg" id="preview-light" style="background: #FFFFFF;">
+            <div id="preview-light-content"></div>
+          </div>
+          <div class="preview-label-small">Light</div>
+        </div>
+        <div class="preview-item">
+          <div class="preview-bg" id="preview-dark" style="background: #0D0D0D;">
+            <div id="preview-dark-content"></div>
+          </div>
+          <div class="preview-label-small">Dark</div>
+        </div>
+      </div>
+    </div>
+    <div class="main-content-grid" style="display: grid !important; visibility: visible !important;">
+      <div class="left-column" style="display: flex !important; visibility: visible !important;">
+        <div class="suggestion-column">
+          <div class="section-label exact">☀️ Light Mode</div>
+          <div class="match-list" id="light-matches"></div>
+        </div>
+      </div>
+      <div class="right-column" style="display: flex !important; visibility: visible !important;">
+        <div class="suggestion-column">
+          <div class="section-label dark-mode-label">🌙 Dark Mode</div>
+          <div class="match-list" id="dark-matches" style="display: block !important; visibility: visible !important;"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -349,33 +652,390 @@
         );
       }
 
-      function findClosest(hex, topN) {
-        topN = topN || 3;
-        const rgb = parseHex(hex);
-        if (!rgb) return null;
-        const lab = rgbToLab(rgb.r, rgb.g, rgb.b);
-        const withDelta = tokens.map(function(t) {
-          const trgb = parseHex(t.hex);
-          if (!trgb) return { token: t, delta: Infinity };
-          const tlab = rgbToLab(trgb.r, trgb.g, trgb.b);
-          return { token: t, delta: deltaE76(lab, tlab) };
-        });
-        withDelta.sort(function(a, b) { return a.delta - b.delta; });
+      // Calculate relative luminance for WCAG contrast
+      function getLuminance(r, g, b) {
+        var rsrgb = r / 255;
+        var gsrgb = g / 255;
+        var bsrgb = b / 255;
+        var rlin = rsrgb <= 0.04045 ? rsrgb / 12.92 : Math.pow((rsrgb + 0.055) / 1.055, 2.4);
+        var glin = gsrgb <= 0.04045 ? gsrgb / 12.92 : Math.pow((gsrgb + 0.055) / 1.055, 2.4);
+        var blin = bsrgb <= 0.04045 ? bsrgb / 12.92 : Math.pow((bsrgb + 0.055) / 1.055, 2.4);
+        return 0.2126 * rlin + 0.7152 * glin + 0.0722 * blin;
+      }
+
+      // Calculate contrast ratio between two colors
+      function getContrastRatio(hex1, hex2) {
+        var rgb1 = parseHex(hex1);
+        var rgb2 = parseHex(hex2);
+        if (!rgb1 || !rgb2) return 0;
+        var r1 = Math.round(rgb1.r * 255);
+        var g1 = Math.round(rgb1.g * 255);
+        var b1 = Math.round(rgb1.b * 255);
+        var r2 = Math.round(rgb2.r * 255);
+        var g2 = Math.round(rgb2.g * 255);
+        var b2 = Math.round(rgb2.b * 255);
+        var lum1 = getLuminance(r1, g1, b1);
+        var lum2 = getLuminance(r2, g2, b2);
+        var lighter = Math.max(lum1, lum2);
+        var darker = Math.min(lum1, lum2);
+        return (lighter + 0.05) / (darker + 0.05);
+      }
+
+      // Check WCAG compliance
+      function getWCAGCompliance(contrastRatio) {
+        var result = { aa: false, aaa: false, aaLarge: false, aaaLarge: false };
+        // AA: 4.5:1 for normal text, 3:1 for large text
+        // AAA: 7:1 for normal text, 4.5:1 for large text
+        if (contrastRatio >= 3) result.aaLarge = true;
+        if (contrastRatio >= 4.5) {
+          result.aa = true;
+          result.aaaLarge = true;
+        }
+        if (contrastRatio >= 7) result.aaa = true;
+        return result;
+      }
+
+      // Find colors suitable for the detected background (works for any background - light, dark, or colored)
+      // IMPROVED LOGIC:
+      // 1. Detects if background is light or dark
+      // 2. For exact matches: Shows colors matching input that work on the background
+      // 3. For alternatives: Considers both color similarity AND contrast requirements
+      // 4. Adjusts suggestions based on background type (light vs dark)
+      // Hierarchy Levels (L0-L3):
+      // L0: Base/Primitive tokens (e.g., Base.Color.Grey.50) - prefer these
+      // L1: Semantic/Component tokens (e.g., semantic.primary) - use if no L0 match
+      // L2: Contextual/Application tokens (e.g., card.background) - use if no L0/L1 match
+      // L3: Instance/Specific tokens - use only if no other match
+      function findDarkModeMatches(inputHex, backgroundHex, topN, selectedToken) {
+        topN = topN || 5;
+        if (!backgroundHex) {
+          // Fallback to default background (dark mode default)
+          backgroundHex = '#0D0D0D';
+        }
         
-        // Separate exact matches (ΔE < 0.1) from nearest matches
-        var exactMatches = [];
-        var nearestMatches = [];
-        var exactThreshold = 0.1;
+        // Determine if background is light or dark
+        var bgRgb = parseHex(backgroundHex);
+        var bgLightness = 0;
+        if (bgRgb) {
+          var bgLab = rgbToLab(bgRgb.r, bgRgb.g, bgRgb.b);
+          bgLightness = bgLab.L; // 0-100, higher = lighter
+        }
+        var isDarkBackground = bgLightness < 50; // Background is dark if lightness < 50
         
-        for (var i = 0; i < withDelta.length; i++) {
-          if (withDelta[i].delta < exactThreshold) {
-            exactMatches.push(withDelta[i]);
-          } else {
-            nearestMatches.push(withDelta[i]);
+        // Parse input color for similarity calculations
+        var inputRgb = parseHex(inputHex);
+        var inputLab = null;
+        var inputLightness = 0;
+        if (inputRgb) {
+          inputLab = rgbToLab(inputRgb.r, inputRgb.g, inputRgb.b);
+          inputLightness = inputLab.L;
+        }
+        
+        // Normalize input hex for comparison (case-insensitive)
+        var normalizedInputHex = inputHex.toUpperCase().replace(/^#/, '');
+        if (normalizedInputHex.length === 6) {
+          normalizedInputHex = '#' + normalizedInputHex;
+        }
+        
+        // Extract color family from selected token (e.g., "Grey" from "Base.Color.Grey.800")
+        var selectedColorFamily = null;
+        if (selectedToken && selectedToken.name) {
+          var nameParts = selectedToken.name.split('.');
+          // Look for color family in token name (e.g., Base.Color.Grey.800 -> "Grey")
+          for (var i = 0; i < nameParts.length; i++) {
+            var part = nameParts[i];
+            // Common color families
+            if (['Grey', 'Gray', 'Red', 'Blue', 'Green', 'Yellow', 'Orange', 'Purple', 'Pink', 'Brown', 'Teal', 'Cyan', 'Indigo', 'Violet', 'Amber', 'Lime', 'Emerald', 'Sky', 'Rose', 'Neutral', 'Light_Purple', 'Geek_Blue'].indexOf(part) !== -1) {
+              selectedColorFamily = part;
+              break;
+            }
           }
         }
         
-        // Return exact matches first, then nearest matches (up to topN total)
+        // STEP 1: First find exact matches (exact hex match)
+        var exactMatches = [];
+        var allTokens = [];
+        
+        tokens.forEach(function(t) {
+          // Normalize token hex for comparison
+          var normalizedTokenHex = t.hex.toUpperCase().replace(/^#/, '');
+          if (normalizedTokenHex.length === 6) {
+            normalizedTokenHex = '#' + normalizedTokenHex;
+          }
+          
+          // Check for exact hex match (case-insensitive)
+          var isExactHex = normalizedInputHex === normalizedTokenHex;
+          
+          // Calculate contrast against the detected background
+          var contrast = getContrastRatio(t.hex, backgroundHex);
+          var wcag = getWCAGCompliance(contrast);
+          
+          // Get color lightness
+          var trgb = parseHex(t.hex);
+          if (!trgb) {
+            if (!isExactHex) return; // Skip if not exact and can't parse
+            // If exact hex but can't parse, still include it
+            exactMatches.push({
+              token: t,
+              contrast: contrast,
+              wcag: wcag,
+              lightness: 0,
+              isL0: t.name.indexOf('Base.Color.') === 0,
+              isExactMatch: true,
+              delta: 0,
+              suitabilityScore: 0
+            });
+            return;
+          }
+          
+          var tlab = rgbToLab(trgb.r, trgb.g, trgb.b);
+          var lightness = tlab.L;
+          
+          // Check if token is L0 level (Base.Color.*)
+          var isL0 = t.name.indexOf('Base.Color.') === 0;
+          
+          // Calculate suitability score for this background type
+          var suitabilityScore = 0;
+          if (isDarkBackground) {
+            suitabilityScore = lightness;
+          } else {
+            suitabilityScore = 100 - lightness;
+          }
+          
+          var tokenData = {
+            token: t,
+            contrast: contrast,
+            wcag: wcag,
+            lightness: lightness,
+            isL0: isL0,
+            suitabilityScore: suitabilityScore,
+            trgb: trgb,
+            tlab: tlab
+          };
+          
+          if (isExactHex) {
+            // Exact match - set delta to 0
+            tokenData.isExactMatch = true;
+            tokenData.delta = 0;
+            exactMatches.push(tokenData);
+          } else {
+            // Not exact - will calculate delta later for nearest matches
+            allTokens.push(tokenData);
+          }
+        });
+        
+        // STEP 2: Sort exact matches by L0 priority, WCAG, then contrast
+        exactMatches.sort(function(a, b) {
+          if (a.isL0 !== b.isL0) return b.isL0 - a.isL0;
+          var aWcagScore = (a.wcag.aaa ? 3 : (a.wcag.aa ? 2 : (a.wcag.aaLarge ? 1 : 0)));
+          var bWcagScore = (b.wcag.aaa ? 3 : (b.wcag.aa ? 2 : (b.wcag.aaLarge ? 1 : 0)));
+          if (aWcagScore !== bWcagScore) return bWcagScore - aWcagScore;
+          if (Math.abs(a.contrast - b.contrast) > 0.3) return b.contrast - a.contrast;
+          return 0;
+        });
+        
+        // STEP 3: Now find nearest matches from remaining tokens
+        var nearestMatches = [];
+        
+        allTokens.forEach(function(item) {
+          // Calculate color similarity (ΔE)
+          var colorDelta = deltaE76(inputLab, item.tlab);
+          
+          // Extract color family from current token
+          var itemColorFamily = null;
+          var itemNameParts = item.token.name.split('.');
+          for (var j = 0; j < itemNameParts.length; j++) {
+            var itemPart = itemNameParts[j];
+            if (['Grey', 'Gray', 'Red', 'Blue', 'Green', 'Yellow', 'Orange', 'Purple', 'Pink', 'Brown', 'Teal', 'Cyan', 'Indigo', 'Violet', 'Amber', 'Lime', 'Emerald', 'Sky', 'Rose', 'Neutral', 'Light_Purple', 'Geek_Blue'].indexOf(itemPart) !== -1) {
+              itemColorFamily = itemPart;
+              break;
+            }
+          }
+          
+          // Bonus for same color family as selected token
+          var familyBonus = 0;
+          if (selectedColorFamily && itemColorFamily && selectedColorFamily === itemColorFamily) {
+            familyBonus = -10; // Negative because we want lower delta (better match)
+          }
+          
+          // Prefer L0 tokens (Base.Color.*) over others
+          var hierarchyBonus = item.isL0 ? 0 : 5;
+          item.delta = colorDelta + hierarchyBonus + familyBonus;
+          item.isExactMatch = false;
+          
+          // Filter by contrast (at least 2.5:1 for readability)
+          if (item.contrast >= 2.5) {
+            nearestMatches.push(item);
+          }
+        });
+        
+        // If no colors meet contrast requirement, include all (but still prefer those with better contrast)
+        if (nearestMatches.length === 0) {
+          allTokens.forEach(function(item) {
+            var colorDelta = deltaE76(inputLab, item.tlab);
+            
+            // Extract color family from current token
+            var itemColorFamily = null;
+            var itemNameParts = item.token.name.split('.');
+            for (var k = 0; k < itemNameParts.length; k++) {
+              var itemPart = itemNameParts[k];
+              if (['Grey', 'Gray', 'Red', 'Blue', 'Green', 'Yellow', 'Orange', 'Purple', 'Pink', 'Brown', 'Teal', 'Cyan', 'Indigo', 'Violet', 'Amber', 'Lime', 'Emerald', 'Sky', 'Rose', 'Neutral', 'Light_Purple', 'Geek_Blue'].indexOf(itemPart) !== -1) {
+                itemColorFamily = itemPart;
+                break;
+              }
+            }
+            
+            // Bonus for same color family as selected token
+            var familyBonus = 0;
+            if (selectedColorFamily && itemColorFamily && selectedColorFamily === itemColorFamily) {
+              familyBonus = -10;
+            }
+            
+            var hierarchyBonus = item.isL0 ? 0 : 5;
+            item.delta = colorDelta + hierarchyBonus + familyBonus;
+            item.isExactMatch = false;
+            nearestMatches.push(item);
+          });
+        }
+        
+        // Sort nearest matches: 
+        // 1) L0 tokens, 2) WCAG compliance, 3) Color similarity, 4) Suitability, 5) Contrast
+        nearestMatches.sort(function(a, b) {
+          if (a.isL0 !== b.isL0) return b.isL0 - a.isL0;
+          
+          var aWcagScore = (a.wcag.aaa ? 3 : (a.wcag.aa ? 2 : (a.wcag.aaLarge ? 1 : 0)));
+          var bWcagScore = (b.wcag.aaa ? 3 : (b.wcag.aa ? 2 : (b.wcag.aaLarge ? 1 : 0)));
+          if (aWcagScore !== bWcagScore) return bWcagScore - aWcagScore;
+          
+          if (Math.abs(a.delta - b.delta) > 2.0) return a.delta - b.delta;
+          
+          if (Math.abs(a.suitabilityScore - b.suitabilityScore) > 10) {
+            return b.suitabilityScore - a.suitabilityScore;
+          }
+          
+          return b.contrast - a.contrast;
+        });
+        
+        // STEP 4: Return exact matches first, then nearest matches (up to topN total)
+        var result = exactMatches.slice(0, Math.min(topN, 3)); // Limit exact matches to 3
+        var remaining = topN - result.length;
+        if (remaining > 0) {
+          result = result.concat(nearestMatches.slice(0, remaining));
+        }
+        
+        return result;
+      }
+
+      // Find closest colors for Light Mode
+      // Also considers contrast against light background to ensure readability
+      // Hierarchy Levels (L0-L3):
+      // L0: Base/Primitive tokens (e.g., Base.Color.Grey.50) - prefer these
+      // L1: Semantic/Component tokens (e.g., semantic.primary) - use if no L0 match
+      // L2: Contextual/Application tokens (e.g., card.background) - use if no L0/L1 match
+      // L3: Instance/Specific tokens - use only if no other match
+      function findClosest(hex, backgroundHex, topN) {
+        topN = topN || 5;
+        if (!backgroundHex) {
+          backgroundHex = '#FFFFFF'; // Default light mode background
+        }
+        
+        const rgb = parseHex(hex);
+        if (!rgb) return null;
+        const lab = rgbToLab(rgb.r, rgb.g, rgb.b);
+        
+        // Normalize hex for comparison (case-insensitive)
+        var normalizedInputHex = hex.toUpperCase().replace(/^#/, '');
+        if (normalizedInputHex.length === 6) {
+          normalizedInputHex = '#' + normalizedInputHex;
+        }
+        
+        // STEP 1: First find exact matches (exact hex match)
+        var exactMatches = [];
+        var allTokens = [];
+        
+        tokens.forEach(function(t) {
+          const trgb = parseHex(t.hex);
+          if (!trgb) return;
+          
+          // Normalize token hex for comparison
+          var normalizedTokenHex = t.hex.toUpperCase().replace(/^#/, '');
+          if (normalizedTokenHex.length === 6) {
+            normalizedTokenHex = '#' + normalizedTokenHex;
+          }
+          
+          // Check for exact hex match (case-insensitive)
+          var isExactHex = normalizedInputHex === normalizedTokenHex;
+          
+          // Calculate contrast against light background
+          var contrast = getContrastRatio(t.hex, backgroundHex);
+          var wcag = getWCAGCompliance(contrast);
+          
+          // Check if token is L0 level (Base.Color.*)
+          var isL0 = t.name.indexOf('Base.Color.') === 0;
+          
+          var tokenData = {
+            token: t,
+            isL0: isL0,
+            contrast: contrast,
+            wcag: wcag,
+            isExactHex: isExactHex,
+            trgb: trgb
+          };
+          
+          if (isExactHex) {
+            // Exact match - set delta to 0
+            tokenData.delta = 0;
+            exactMatches.push(tokenData);
+          } else {
+            // Not exact - will calculate delta later for nearest matches
+            allTokens.push(tokenData);
+          }
+        });
+        
+        // STEP 2: Sort exact matches by L0 priority, then contrast
+        exactMatches.sort(function(a, b) {
+          if (a.isL0 !== b.isL0) return b.isL0 - a.isL0;
+          return b.contrast - a.contrast;
+        });
+        
+        // STEP 3: Now find nearest matches from remaining tokens
+        var nearestMatches = [];
+        const inputLab = rgbToLab(rgb.r, rgb.g, rgb.b);
+        
+        allTokens.forEach(function(item) {
+          const tlab = rgbToLab(item.trgb.r, item.trgb.g, item.trgb.b);
+          var delta = deltaE76(inputLab, tlab);
+          
+          // Prefer L0 tokens (Base.Color.*) over others
+          var hierarchyBonus = item.isL0 ? 0 : 5;
+          item.delta = delta + hierarchyBonus;
+          
+          // Filter by contrast (at least 2.5:1 for readability)
+          if (item.contrast >= 2.5) {
+            nearestMatches.push(item);
+          }
+        });
+        
+        // If no colors meet contrast requirement, include all (but still prefer those with better contrast)
+        if (nearestMatches.length === 0) {
+          allTokens.forEach(function(item) {
+            const tlab = rgbToLab(item.trgb.r, item.trgb.g, item.trgb.b);
+            var delta = deltaE76(inputLab, tlab);
+            var hierarchyBonus = item.isL0 ? 0 : 5;
+            item.delta = delta + hierarchyBonus;
+            nearestMatches.push(item);
+          });
+        }
+        
+        // Sort nearest matches by similarity (delta), then contrast
+        nearestMatches.sort(function(a, b) {
+          if (Math.abs(a.delta - b.delta) > 1.0) {
+            return a.delta - b.delta;
+          }
+          return b.contrast - a.contrast;
+        });
+        
+        // STEP 4: Return exact matches first, then nearest matches (up to topN total)
         var result = exactMatches.slice(0, topN);
         var remaining = topN - result.length;
         if (remaining > 0) {
@@ -397,32 +1057,100 @@
         }
       }
 
+      function updateBgSwatch(inputId, swatchId) {
+        const input = document.getElementById(inputId);
+        const swatch = document.getElementById(swatchId);
+        const hex = input.value.trim();
+        const rgb = parseHex(hex);
+        if (rgb) {
+          const r = Math.round(rgb.r * 255), g = Math.round(rgb.g * 255), b = Math.round(rgb.b * 255);
+          swatch.style.background = 'rgb(' + r + ',' + g + ',' + b + ')';
+        } else {
+          swatch.style.background = '#E5E5E5';
+        }
+      }
+
+      function getBackgroundInput(inputId) {
+        const input = document.getElementById(inputId);
+        if (!input) return null;
+        const hex = input.value.trim();
+        if (!hex) return null;
+        const rgb = parseHex(hex);
+        if (!rgb) return null;
+        return hex.indexOf('#') === 0 ? hex : '#' + hex;
+      }
+
+      // Move helper functions to global scope so they're accessible everywhere
+      function getDeltaLabel(delta) {
+        // Convert ΔE to human-readable similarity
+        if (delta < 0.1) return { text: 'Exact', cls: 'exact' };
+        if (delta < 3) return { text: 'Nearly identical', cls: 'great' };
+        if (delta < 6) return { text: 'Very similar', cls: 'good' };
+        if (delta < 10) return { text: 'Similar', cls: 'ok' };
+        if (delta < 20) return { text: 'Somewhat close', cls: 'fair' };
+        if (delta < 35) return { text: 'Different', cls: 'poor' };
+        return { text: 'Very different', cls: 'bad' };
+      }
+
+      function rowHtml(m, isExact, isSelected, dataIndex) {
+        var h = m.token.hex.replace(/^#/, '').toUpperCase();
+        var label = getDeltaLabel(m.delta);
+        var selectedClass = isSelected ? ' selected' : '';
+        return '<div class="match-row' + (isExact ? ' exact' : '') + selectedClass + '" data-hex="' + escapeHtml(m.token.hex) + '" data-token-name="' + escapeHtml(m.token.name) + '" data-index="' + (dataIndex || 0) + '">' +
+          '<div class="swatch-small" style="background:' + m.token.hex + '"></div>' +
+          '<div class="token-info">' +
+            '<div class="token-name">' + escapeHtml(m.token.name) + '</div>' +
+            '<div class="token-hex">#' + h + '</div>' +
+          '</div>' +
+          '<span class="token-delta ' + label.cls + '">' + label.text + '</span>' +
+          '</div>';
+      }
+
+      function darkModeRowHtml(m, isExactMatch) {
+        var h = m.token.hex.replace(/^#/, '').toUpperCase();
+        var label = getDeltaLabel(m.delta);
+        var isExact = isExactMatch || m.delta < 0.1;
+        
+        return '<div class="match-row' + (isExact ? ' exact' : '') + '" data-hex="' + escapeHtml(m.token.hex) + '" data-token-name="' + escapeHtml(m.token.name) + '">' +
+          '<div class="swatch-small" style="background:' + m.token.hex + '"></div>' +
+          '<div class="token-info">' +
+            '<div class="token-name">' + escapeHtml(m.token.name) + '</div>' +
+            '<div class="token-hex">#' + h + '</div>' +
+          '</div>' +
+          '<span class="token-delta ' + label.cls + '">' + label.text + '</span>' +
+          '</div>';
+      }
+
       function runMatch() {
         const hex = document.getElementById('hex').value.trim();
         const errEl = document.getElementById('error');
-        const resultEl = document.getElementById('result');
-        const matchesEl = document.getElementById('matches');
 
         errEl.classList.remove('visible');
         if (!hex) {
           errEl.textContent = 'Enter a hex code first.';
           errEl.classList.add('visible');
+          if (mainContent) mainContent.style.display = 'none';
           return;
         }
 
-        const closest = findClosest(hex, 5);
+        // Find colors that work on the user-specified backgrounds
+        var lightBgHex = getBackgroundInput('light-bg-input') || '#FFFFFF';
+        var darkBgHex = getBackgroundInput('dark-bg-input') || '#0D0D0D';
+        
+        // Find matches for light mode background (considering both similarity and contrast)
+        const closest = findClosest(hex, lightBgHex, 5);
         if (!closest || closest.length === 0) {
           errEl.textContent = 'Invalid hex. Use e.g. #3B82F6 or 3B82F6';
           errEl.classList.add('visible');
-          resultEl.classList.remove('visible');
+          if (mainContent) mainContent.style.display = 'none';
           return;
         }
 
         var hexDisplay = hex.indexOf('#') === 0 ? hex : '#' + hex;
         document.getElementById('result-hex').textContent = hexDisplay.toUpperCase();
         
-        var exactMatches = closest.filter(function(m) { return m.delta < 0.1; });
-        var nearestMatches = closest.filter(function(m) { return m.delta >= 0.1; });
+        var exactMatches = closest.filter(function(m) { return (m.isExactHex || m.delta < 0.1); });
+        var nearestMatches = closest.filter(function(m) { return !m.isExactHex && m.delta >= 0.1; });
         var bestMatch = closest[0];
         var bestDelta = bestMatch ? bestMatch.delta : Infinity;
         
@@ -434,85 +1162,130 @@
           inputEl.classList.remove('warning');
         }
         
-        // Status badge
+        // Status badge and compact message
         var badgeEl = document.getElementById('status-badge');
-        var msgEl = document.getElementById('consistency-msg');
+        var msgEl = document.getElementById('consistency-msg-compact');
+        var mainContent = document.getElementById('main-content');
         badgeEl.className = 'status-badge';
-        msgEl.className = 'consistency-message';
+        msgEl.className = 'consistency-message-compact';
         msgEl.innerHTML = '';
         
         if (exactMatches.length > 0) {
-          badgeEl.textContent = '✓ Exact Match';
+          badgeEl.textContent = '✓ Exact';
           badgeEl.className += ' exact';
           msgEl.className += ' success';
-          msgEl.innerHTML = '<strong>Perfect!</strong> This color already exists in your design system. ' +
-            'Use the token above to maintain consistency. ' +
-            '<div class="impact-stats"><div class="impact-stat"><span class="value">0</span> new tokens</div>' +
-            '<div class="impact-stat">✓ Consistent</div></div>';
+          msgEl.innerHTML = '<strong>Perfect!</strong> Color exists in design system.';
         } else if (bestDelta < 5) {
-          badgeEl.textContent = '⚠ Close Match';
+          badgeEl.textContent = '⚠ Close';
           badgeEl.className += ' warning';
           msgEl.className += ' warning';
-          msgEl.innerHTML = '<strong>Almost there!</strong> A very similar color exists in your design system. ' +
-            'Consider using the closest match above instead of adding a new token. ' +
-            '<div class="impact-stats"><div class="impact-stat"><span class="value">1</span> new token if you proceed</div>' +
-            '<div class="impact-stat">⚠ Risk of inconsistency</div></div>';
+          msgEl.innerHTML = '<strong>Similar color exists.</strong> Consider using it.';
         } else if (bestDelta < 15) {
-          badgeEl.textContent = '⚠ Consider DS';
+          badgeEl.textContent = '⚠ Review';
           badgeEl.className += ' warning';
           msgEl.className += ' warning';
-          msgEl.innerHTML = '<strong>Design system has similar colors.</strong> Using this hex would add a new token ' +
-            'and increase inconsistency. Review the closest matches—they might work for your use case. ' +
-            '<div class="impact-stats"><div class="impact-stat"><span class="value">1</span> new token</div>' +
-            '<div class="impact-stat">⚠ Token bloat risk</div></div>';
+          msgEl.innerHTML = '<strong>Similar colors available.</strong> Review matches.';
         } else {
-          badgeEl.textContent = '⚠ Not in DS';
+          badgeEl.textContent = '⚠ New';
           badgeEl.className += ' alert';
           msgEl.className += ' alert';
-          msgEl.innerHTML = '<strong>This color is not in your design system.</strong> Adding random hex codes ' +
-            'creates token bloat and makes your app inconsistent. <strong>Please use one of the closest matches above</strong> ' +
-            'or discuss with your design team before adding new tokens. ' +
-            '<div class="impact-stats"><div class="impact-stat"><span class="value">1</span> new token</div>' +
-            '<div class="impact-stat">⚠ Breaks consistency</div></div>';
+          msgEl.innerHTML = '<strong>Not in design system.</strong> Use matches above.';
         }
         
-        function getDeltaLabel(delta) {
-          // Convert ΔE to human-readable similarity
-          if (delta < 0.1) return { text: 'Exact', cls: 'exact' };
-          if (delta < 3) return { text: 'Nearly identical', cls: 'great' };
-          if (delta < 6) return { text: 'Very similar', cls: 'good' };
-          if (delta < 10) return { text: 'Similar', cls: 'ok' };
-          if (delta < 20) return { text: 'Somewhat close', cls: 'fair' };
-          if (delta < 35) return { text: 'Different', cls: 'poor' };
-          return { text: 'Very different', cls: 'bad' };
+        mainContent.style.display = 'block';
+        
+        // Render Light Mode matches (left column)
+        var allLightMatches = exactMatches.concat(nearestMatches);
+        
+        // Store selected light mode color and token (default to first exact match or first match)
+        var defaultSelected = exactMatches.length > 0 ? exactMatches[0] : (nearestMatches.length > 0 ? nearestMatches[0] : null);
+        var defaultSelectedHex = defaultSelected ? defaultSelected.token.hex : hex;
+        var defaultSelectedToken = defaultSelected ? defaultSelected.token : null;
+        
+        if (!window.selectedLightModeHex) {
+          window.selectedLightModeHex = defaultSelectedHex;
+          window.selectedLightModeToken = defaultSelectedToken;
+        } else {
+          // Reset to default if current selection is not in the new matches
+          var currentInMatches = allLightMatches.some(function(m) {
+            return m.token.hex.toUpperCase() === window.selectedLightModeHex.toUpperCase();
+          });
+          if (!currentInMatches) {
+            window.selectedLightModeHex = defaultSelectedHex;
+            window.selectedLightModeToken = defaultSelectedToken;
+          }
         }
         
-        function rowHtml(m, isExact) {
-          var h = m.token.hex.replace(/^#/, '').toUpperCase();
-          var label = getDeltaLabel(m.delta);
-          return '<div class="match-row' + (isExact ? ' exact' : '') + '">' +
-            '<div class="swatch-small" style="background:' + m.token.hex + '"></div>' +
-            '<div class="token-info">' +
-              '<div class="token-name">' + escapeHtml(m.token.name) + '</div>' +
-              '<div class="token-hex">#' + h + '</div>' +
-            '</div>' +
-            '<span class="token-delta ' + label.cls + '">' + label.text + '</span>' +
-            '</div>';
+        // Update preview with selected color
+        updatePreviewWithColor(window.selectedLightModeHex);
+        var lightMatchesEl = document.getElementById('light-matches');
+        if (allLightMatches.length > 0) {
+          lightMatchesEl.innerHTML = allLightMatches.map(function(m, index) {
+            var isSelected = m.token.hex.toUpperCase() === window.selectedLightModeHex.toUpperCase();
+            return rowHtml(m, m.delta < 0.1 || m.isExactHex, isSelected, index);
+          }).join('');
+          
+          // Use event delegation for click handlers (works even if elements are recreated)
+          // Define the click handler function
+          function handleLightModeClick(e) {
+            var row = e.target.closest('.match-row');
+            if (!row) return;
+            
+            var selectedHex = row.getAttribute('data-hex');
+            if (!selectedHex) return;
+            
+            // Find the token object for the selected hex
+            var selectedToken = null;
+            for (var i = 0; i < allLightMatches.length; i++) {
+              if (allLightMatches[i].token.hex.toUpperCase() === selectedHex.toUpperCase()) {
+                selectedToken = allLightMatches[i].token;
+                break;
+              }
+            }
+            
+            // Update selected state
+            var allRows = lightMatchesEl.querySelectorAll('.match-row');
+            allRows.forEach(function(r) {
+              r.classList.remove('selected');
+            });
+            row.classList.add('selected');
+            
+            // Store selected color and token
+            window.selectedLightModeHex = selectedHex;
+            window.selectedLightModeToken = selectedToken;
+            
+            // Update preview with selected color
+            updatePreviewWithColor(selectedHex);
+            
+            // Update dark mode suggestions based on selected light mode token
+            updateDarkModeForSelected(selectedHex, selectedToken);
+          }
+          
+          // Remove old listeners first (if any)
+          var newLightMatchesEl = lightMatchesEl.cloneNode(true);
+          lightMatchesEl.parentNode.replaceChild(newLightMatchesEl, lightMatchesEl);
+          lightMatchesEl = newLightMatchesEl;
+          
+          // Add new listener
+          lightMatchesEl.addEventListener('click', handleLightModeClick);
+        } else {
+          lightMatchesEl.innerHTML = '<div style="padding: 12px; color: #6b7280; font-size: 11px;">No matches found</div>';
         }
         
-        var html = '';
-        if (exactMatches.length > 0) {
-          html += '<div class="section"><div class="section-label exact">Exact matches — Use these!</div><div class="match-list">';
-          html += exactMatches.map(function(m) { return rowHtml(m, true); }).join('');
-          html += '</div></div>';
+        // Render Dark Mode matches (right column) - use selected light mode token
+        // Always render dark mode, using selected token or fallback to original hex
+        var colorForDarkMode = window.selectedLightModeHex || hex;
+        var tokenForDarkMode = window.selectedLightModeToken || null;
+        console.log('Rendering dark mode for color:', colorForDarkMode, 'token:', tokenForDarkMode ? tokenForDarkMode.name : 'none', 'with background:', darkBgHex);
+        
+        // Ensure right column is visible
+        var rightColumn = document.querySelector('.right-column');
+        if (rightColumn) {
+          rightColumn.style.display = 'flex';
         }
-        if (nearestMatches.length > 0) {
-          html += '<div class="section"><div class="section-label">Closest alternatives — Consider these instead</div><div class="match-list">';
-          html += nearestMatches.map(function(m) { return rowHtml(m, false); }).join('');
-          html += '</div></div>';
-        }
-        matchesEl.innerHTML = html;
-        resultEl.classList.add('visible');
+        
+        // Render dark mode matches (pass the selected token for better suggestions)
+        renderDarkModeMatches(colorForDarkMode, darkBgHex, tokenForDarkMode);
       }
 
       function escapeHtml(s) {
@@ -521,23 +1294,260 @@
         return div.innerHTML;
       }
 
+      function renderPreviewContent(componentType, colorRgb, bgHex) {
+        var html = '';
+        // For chip/card/button, the color is the background fill
+        // For text, the color is the text color
+        var isFilledComponent = (componentType === 'chip' || componentType === 'button' || componentType === 'card' || componentType === 'container');
+        
+        // Calculate text color for filled components
+        var textColor = '#000000';
+        if (isFilledComponent && colorRgb) {
+          // Simple heuristic: if color is light, use dark text; if dark, use light text
+          var lightness = (colorRgb.r + colorRgb.g + colorRgb.b) / 3;
+          textColor = lightness > 0.5 ? '#000000' : '#FFFFFF';
+        }
+        
+        var colorHex = 'rgb(' + Math.round(colorRgb.r * 255) + ',' + Math.round(colorRgb.g * 255) + ',' + Math.round(colorRgb.b * 255) + ')';
+        
+        switch(componentType) {
+          case 'chip':
+            html = '<div class="preview-chip" style="background: ' + colorHex + '; color: ' + textColor + ';">Label</div>';
+            break;
+          case 'card':
+            html = '<div class="preview-card" style="background: ' + colorHex + ';"></div>';
+            break;
+          case 'button':
+            html = '<div class="preview-button" style="background: ' + colorHex + '; color: ' + textColor + ';">Button</div>';
+            break;
+          case 'container':
+            html = '<div class="preview-container-item" style="background: ' + colorHex + ';"></div>';
+            break;
+          default: // text
+            html = '<div class="preview-text" style="color: ' + colorHex + ';">Sample Text</div>';
+        }
+        return html;
+      }
+
+      function updatePreviewWithColor(hexColor) {
+        var previewSection = document.getElementById('preview-section');
+        var lightBg = getBackgroundInput('light-bg-input') || '#FFFFFF';
+        var darkBg = getBackgroundInput('dark-bg-input') || '#0D0D0D';
+        var componentType = window.detectedComponentType || 'text';
+
+        var rgb = parseHex(hexColor);
+        if (rgb) {
+          previewSection.style.display = 'block';
+          var lightBgEl = document.getElementById('preview-light');
+          var darkBgEl = document.getElementById('preview-dark');
+          var lightContentEl = document.getElementById('preview-light-content');
+          var darkContentEl = document.getElementById('preview-dark-content');
+
+          if (lightBgEl && lightContentEl) {
+            lightBgEl.style.background = lightBg;
+            lightContentEl.innerHTML = renderPreviewContent(componentType, rgb, lightBg);
+          }
+
+          if (darkBgEl && darkContentEl) {
+            darkBgEl.style.background = darkBg;
+            darkContentEl.innerHTML = renderPreviewContent(componentType, rgb, darkBg);
+          }
+        } else {
+          if (previewSection) previewSection.style.display = 'none';
+        }
+      }
+
+      function updateDarkModeForSelected(selectedHex, selectedToken) {
+        var darkBgHex = getBackgroundInput('dark-bg-input') || '#0D0D0D';
+        renderDarkModeMatches(selectedHex, darkBgHex, selectedToken);
+      }
+      
+      // Add mousedown/mouseup handlers for active state
+      function setupActiveStateHandlers() {
+        // Use event delegation on document to catch all match-row interactions
+        document.addEventListener('mousedown', function(e) {
+          // Check if closest exists and e.target is an element
+          if (e.target && typeof e.target.closest === 'function') {
+            var row = e.target.closest('.match-row');
+            if (row) {
+              row.classList.add('active');
+            }
+          }
+        });
+        
+        document.addEventListener('mouseup', function(e) {
+          // Check if closest exists and e.target is an element
+          if (e.target && typeof e.target.closest === 'function') {
+            var row = e.target.closest('.match-row');
+            if (row) {
+              row.classList.remove('active');
+            }
+          }
+        });
+        
+        // Remove active state when mouse leaves a row
+        document.addEventListener('mouseleave', function(e) {
+          // Check if closest exists and e.target is an element
+          if (e.target && typeof e.target.closest === 'function') {
+            var row = e.target.closest('.match-row');
+            if (row) {
+              row.classList.remove('active');
+            }
+          }
+        }, true);
+        
+        // Also handle mouseout on rows
+        document.addEventListener('mouseout', function(e) {
+          // Check if closest exists and e.target is an element
+          if (e.target && typeof e.target.closest === 'function') {
+            var row = e.target.closest('.match-row');
+            if (row && (!e.relatedTarget || !row.contains(e.relatedTarget))) {
+              row.classList.remove('active');
+            }
+          }
+        }, true);
+      }
+      
+      // Initialize active state handlers once
+      if (!window.activeStateHandlersSetup) {
+        setupActiveStateHandlers();
+        window.activeStateHandlersSetup = true;
+      }
+
+      function renderDarkModeMatches(inputHex, darkBgHex, selectedToken) {
+        if (!inputHex) {
+          console.error('renderDarkModeMatches: inputHex is required');
+          return;
+        }
+        
+        if (!darkBgHex) {
+          darkBgHex = getBackgroundInput('dark-bg-input') || '#0D0D0D';
+        }
+        
+        console.log('renderDarkModeMatches called with:', inputHex, darkBgHex, 'token:', selectedToken ? selectedToken.name : 'none');
+        
+        // Find matches for dark mode background based on selected light mode token
+        const darkModeMatches = findDarkModeMatches(inputHex, darkBgHex, 5, selectedToken);
+        console.log('Dark mode matches found:', darkModeMatches ? darkModeMatches.length : 0, darkModeMatches);
+        
+        var darkMatchesEl = document.getElementById('dark-matches');
+        if (!darkMatchesEl) {
+          console.error('renderDarkModeMatches: dark-matches element not found');
+          return;
+        }
+        
+        var darkModeLabelEl = document.querySelector('.right-column .section-label');
+        var darkModeLabel = '🌙 Dark Mode';
+        if (darkBgHex && darkBgHex !== '#0D0D0D') {
+          darkModeLabel += ' <span style="font-size: 9px; color: #6b7280; font-weight: normal;">(' + darkBgHex.toUpperCase() + ')</span>';
+        }
+        if (darkModeLabelEl) {
+          darkModeLabelEl.innerHTML = darkModeLabel;
+        }
+        
+        // Always render dark mode matches, even if empty
+        var darkHtml = '';
+        if (darkModeMatches && darkModeMatches.length > 0) {
+          var exactDarkMatches = darkModeMatches.filter(function(m) { return m.isExactMatch; });
+          var darkAlternatives = darkModeMatches.filter(function(m) { return !m.isExactMatch; });
+          if (exactDarkMatches.length > 0) {
+            darkHtml += exactDarkMatches.map(function(m) { return darkModeRowHtml(m, true); }).join('');
+          }
+          if (darkAlternatives.length > 0) {
+            darkHtml += darkAlternatives.map(function(m) { return darkModeRowHtml(m, false); }).join('');
+          }
+          console.log('Dark mode HTML rendered:', darkHtml.length, 'characters', 'exact:', exactDarkMatches.length, 'alternatives:', darkAlternatives.length);
+        } else {
+          darkHtml = '<div style="padding: 12px; color: #6b7280; font-size: 11px;">No accessible matches found for ' + inputHex.toUpperCase() + '</div>';
+          console.log('No dark mode matches found for:', inputHex, 'background:', darkBgHex);
+        }
+        
+        // Always set innerHTML and force visibility
+        darkMatchesEl.innerHTML = darkHtml;
+        darkMatchesEl.style.display = 'block';
+        darkMatchesEl.style.visibility = 'visible';
+        darkMatchesEl.style.opacity = '1';
+        
+        // Force visibility of right column and grid
+        var rightColumn = document.querySelector('.right-column');
+        if (rightColumn) {
+          rightColumn.style.display = 'flex';
+          rightColumn.style.visibility = 'visible';
+          rightColumn.style.opacity = '1';
+        }
+        
+        var mainGrid = document.querySelector('.main-content-grid');
+        if (mainGrid) {
+          mainGrid.style.display = 'grid';
+          mainGrid.style.visibility = 'visible';
+        }
+      }
+
+      function updatePreview() {
+        var hex = document.getElementById('hex').value.trim();
+        var previewSection = document.getElementById('preview-section');
+        var lightBg = getBackgroundInput('light-bg-input') || '#FFFFFF';
+        var darkBg = getBackgroundInput('dark-bg-input') || '#0D0D0D';
+        var componentType = window.detectedComponentType || 'text';
+        
+        var rgb = parseHex(hex);
+        if (rgb) {
+          previewSection.style.display = 'block';
+          var r = Math.round(rgb.r * 255);
+          var g = Math.round(rgb.g * 255);
+          var b = Math.round(rgb.b * 255);
+          var colorHex = 'rgb(' + r + ',' + g + ',' + b + ')';
+          
+          // Update light mode preview
+          var lightBgEl = document.getElementById('preview-light');
+          var lightContentEl = document.getElementById('preview-light-content');
+          if (lightBgEl && lightContentEl) {
+            lightBgEl.style.background = lightBg;
+            lightContentEl.innerHTML = renderPreviewContent(componentType, rgb, lightBg);
+          }
+          
+          // Update dark mode preview
+          var darkBgEl = document.getElementById('preview-dark');
+          var darkContentEl = document.getElementById('preview-dark-content');
+          if (darkBgEl && darkContentEl) {
+            darkBgEl.style.background = darkBg;
+            darkContentEl.innerHTML = renderPreviewContent(componentType, rgb, darkBg);
+          }
+        } else {
+          if (previewSection) previewSection.style.display = 'none';
+        }
+      }
+
       document.getElementById('hex').addEventListener('input', function() {
         updateInputSwatch(this.value);
+        updatePreview();
+        runMatch();
       });
       document.getElementById('hex').addEventListener('keydown', function(e) {
         if (e.key === 'Enter') runMatch();
       });
-      document.getElementById('match').onclick = runMatch;
-      document.getElementById('cancel').onclick = function() {
-        parent.postMessage({ pluginMessage: { type: 'cancel' } }, '*');
-      };
-      
-      document.getElementById('pick-selection').onclick = function() {
-        var infoEl = document.getElementById('selection-info');
-        infoEl.classList.remove('visible', 'error');
-        parent.postMessage({ pluginMessage: { type: 'get-selection' } }, '*');
-      };
 
+      // Background input handlers - auto-update preview and results
+      document.getElementById('light-bg-input').addEventListener('input', function() {
+        updateBgSwatch('light-bg-input', 'light-bg-swatch');
+        updatePreview();
+        if (document.getElementById('hex').value.trim()) {
+          runMatch();
+        }
+      });
+      document.getElementById('dark-bg-input').addEventListener('input', function() {
+        updateBgSwatch('dark-bg-input', 'dark-bg-swatch');
+        updatePreview();
+        if (document.getElementById('hex').value.trim()) {
+          runMatch();
+        }
+      });
+      
+      // Initialize background swatches
+      updateBgSwatch('light-bg-input', 'light-bg-swatch');
+      updateBgSwatch('dark-bg-input', 'dark-bg-swatch');
+      
+      // Single unified message handler
       window.onmessage = function(event) {
         const msg = event.data.pluginMessage;
         if (!msg) return;
@@ -547,24 +1557,45 @@
         }
         
         if (msg.type === 'selection-color') {
-          var infoEl = document.getElementById('selection-info');
           var hexInput = document.getElementById('hex');
           hexInput.value = msg.hex;
           updateInputSwatch(msg.hex);
-          infoEl.innerHTML = '<span>From layer:</span> <span class="layer-name">' + escapeHtml(msg.layerName) + '</span>';
-          infoEl.classList.remove('error');
-          infoEl.classList.add('visible');
+          // Store component type for preview
+          window.detectedComponentType = msg.componentType || 'text';
+          // If background was detected, update the hidden inputs
+          if (msg.backgroundHex) {
+            var lightBgInput = document.getElementById('light-bg-input');
+            var darkBgInput = document.getElementById('dark-bg-input');
+            // Determine if detected background is light or dark
+            var bgRgb = parseHex(msg.backgroundHex);
+            if (bgRgb) {
+              var bgLab = rgbToLab(bgRgb.r, bgRgb.g, bgRgb.b);
+              if (bgLab.L < 50) {
+                // Dark background - set dark bg input
+                darkBgInput.value = msg.backgroundHex;
+              } else {
+                // Light background - set light bg input
+                lightBgInput.value = msg.backgroundHex;
+              }
+            }
+          }
+          updatePreview();
           runMatch();
         }
         
-        if (msg.type === 'selection-error') {
-          var infoEl = document.getElementById('selection-info');
-          infoEl.textContent = msg.error;
-          infoEl.classList.add('visible', 'error');
+        if (msg.type === 'background-suggested') {
+          var input = document.getElementById(msg.mode === 'light' ? 'light-bg-input' : 'dark-bg-input');
+          if (input && msg.hex) {
+            input.value = msg.hex;
+            updatePreview();
+            if (document.getElementById('hex').value.trim()) {
+              runMatch();
+            }
+          }
         }
       };
-
       updateInputSwatch('');
+      updatePreview();
       parent.postMessage({ pluginMessage: { type: 'ready' } }, '*');
     })();
   </script>
